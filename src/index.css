@@ -1,0 +1,546 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Design tokens. Colours are "R G B" so Tailwind can add opacity (bg-fg/10).
+   Dark ("ink") is the default theme; light is a cool blue-grey paper.
+   ───────────────────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --bg: 236 240 245;        /* #ECF0F5 paper */
+    --raised: 226 232 240;    /* #E2E8F0 */
+    --surface: 248 250 252;   /* #F8FAFC */
+    --line: 205 214 226;      /* #CDD6E2 */
+    --fg: 15 25 42;           /* #0F192A ink */
+    --muted: 82 97 120;       /* #526178 */
+    --accent: 41 79 168;      /* #294FA8 */
+    --on-accent: 248 250 252;
+    --brass: 160 112 28;      /* #A0701C */
+    --danger: 190 50 60;
+    --grid: 41 79 168;
+    --bark: 112 86 62;        /* tree bark */
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 13 21 34;           /* #0D1522 ink navy */
+    --raised: 19 30 48;       /* #131E30 */
+    --surface: 23 36 58;      /* #17243A */
+    --line: 38 54 80;         /* #263650 */
+    --fg: 230 235 243;        /* #E6EBF3 */
+    --muted: 145 160 184;     /* #91A0B8 */
+    --accent: 142 174 242;    /* #8EAEF2 periwinkle */
+    --on-accent: 13 21 34;
+    --brass: 217 178 106;     /* #D9B26A */
+    --danger: 244 132 140;
+    --grid: 142 174 242;
+    --bark: 176 152 128;
+    color-scheme: dark;
+  }
+
+  html {
+    background-color: rgb(var(--bg));
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg font-sans text-[16px] leading-relaxed text-fg antialiased;
+    font-feature-settings: 'kern', 'liga';
+  }
+
+  h1, h2, h3 {
+    @apply font-serif text-fg;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: rgb(var(--accent) / 0.3);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent));
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Page container */
+  .page {
+    @apply mx-auto w-full max-w-page px-5 sm:px-8;
+  }
+
+  /* Graph-paper texture: minor 24px grid, major every 5 squares. */
+  .graph-paper {
+    background-image:
+      linear-gradient(rgb(var(--grid) / 0.11) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--grid) / 0.11) 1px, transparent 1px),
+      linear-gradient(rgb(var(--grid) / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--grid) / 0.05) 1px, transparent 1px);
+    background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+    background-position: -1px -1px;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-[15px] font-medium transition-[background-color,color,border-color,transform] duration-200 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-on-accent hover:bg-accent/85;
+  }
+  .btn-quiet {
+    @apply btn border border-line text-fg hover:border-fg/40 hover:bg-fg/[0.04];
+  }
+
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:bg-fg/[0.06] hover:text-fg;
+  }
+
+  /* Small icon in a soft square, used sparingly. */
+  .glyph {
+    @apply flex shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent;
+  }
+
+  .link {
+    @apply underline decoration-accent/40 decoration-1 underline-offset-4 transition-colors hover:decoration-accent;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Motion
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* Smooth colour change when the theme switches without View Transitions. */
+.theme-fade,
+.theme-fade * {
+  transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease, fill 0.35s ease !important;
+}
+
+/* Hero plot: the curve draws itself once, then its points appear. */
+.plot-line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: plot-draw 2.4s cubic-bezier(0.65, 0, 0.35, 1) 0.25s forwards;
+}
+.plot-point {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: plot-pop 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  animation-delay: var(--delay, 1s);
+}
+@keyframes plot-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes plot-pop {
+  from { opacity: 0; transform: scale(0.2); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* A pressable icon that shines: soft pulsing glow plus a light sweep. */
+.shine-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  animation: shine-glow 2.8s ease-in-out infinite;
+}
+.shine-btn::after {
+  content: '';
+  position: absolute;
+  inset: -30%;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.55) 50%, transparent 62%);
+  transform: translateX(-110%);
+  animation: shine-sweep 2.8s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+.shine-btn:hover {
+  animation-duration: 1.4s;
+}
+.shine-btn:disabled,
+.shine-btn:disabled::after {
+  animation: none;
+}
+@keyframes shine-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--brass) / 0), 0 0 12px 0 rgb(var(--brass) / 0.22); }
+  50% { box-shadow: 0 0 0 5px rgb(var(--brass) / 0.12), 0 0 26px 4px rgb(var(--brass) / 0.45); }
+}
+@keyframes shine-sweep {
+  0%, 50% { transform: translateX(-110%); }
+  80%, 100% { transform: translateX(110%); }
+}
+.twinkle {
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.7) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.1) rotate(20deg); }
+}
+
+/* Cloud puffs (Achievements): each puff slowly breathes so the cloud's edge keeps changing. */
+.cloud-puff {
+  animation: puff-breathe 10s ease-in-out infinite alternate;
+}
+@keyframes puff-breathe {
+  from { transform: translate(-3%, 2%) scale(0.95); }
+  to { transform: translate(3%, -3%) scale(1.06); }
+}
+
+/* A soft dark glow behind text that sits directly on an animated backdrop. */
+.backdrop-halo {
+  position: relative;
+  isolation: isolate;
+}
+.backdrop-halo::before {
+  content: '';
+  position: absolute;
+  inset: -1.25rem -1rem;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 65% at 30% 50%, rgb(var(--bg) / 0.92) 35%, rgb(var(--bg) / 0) 100%);
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .backdrop-halo::before {
+    inset: -1.5rem -3rem;
+  }
+}
+
+/* Page backdrops (galaxy, logic rain) fade in when the page opens. */
+.backdrop-in {
+  animation: backdrop-in 0.7s ease both;
+}
+@keyframes backdrop-in {
+  from { opacity: 0; }
+}
+
+/* ── Goal tree (Future plans) ───────────────────────────────────────────── */
+/* On page load the bare tree draws itself: trunk first, then the forks. */
+.tree-intro {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: tree-draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  animation-delay: calc(var(--d, 0) * 0.32s);
+}
+@keyframes tree-draw {
+  to { stroke-dashoffset: 0; }
+}
+/* Folded branches: the deeper levels are retracted (deepest first). */
+.tree-grow {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-delay: calc((7 - var(--d)) * 55ms);
+}
+.tree-limb[data-open='true'] .tree-grow {
+  stroke-dashoffset: 0;
+  transition-duration: 0.45s;
+  transition-delay: calc((var(--d) - 4) * 110ms);
+}
+.trunk-in {
+  animation: backdrop-in 0.6s ease both;
+}
+.tree-limb .tree-seg {
+  transition-property: stroke-dashoffset, stroke-opacity;
+}
+.tree-limb:hover .tree-seg,
+.tree-limb:focus-visible .tree-seg {
+  stroke: rgb(var(--brass));
+}
+/* Labels on the tree keep a soft outline in the page colour so branches never hide them. */
+.tree-label {
+  font-size: 19px;
+  paint-order: stroke;
+  stroke: rgb(var(--bg));
+  stroke-width: 6px;
+  stroke-linejoin: round;
+}
+@media (max-width: 640px) {
+  .tree-label {
+    font-size: 27px;
+    stroke-width: 8px;
+  }
+}
+.tree-limb:focus-visible {
+  outline: none;
+}
+.tree-leaf,
+.tree-subapple {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0);
+  transition: transform 0.25s ease-in;
+}
+.tree-limb[data-open='true'] .tree-leaf {
+  transform: scale(1);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(0.45s + (var(--k) * 6ms));
+}
+.tree-limb[data-open='true'] .tree-subapple {
+  transform: scale(1);
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(0.8s + var(--k) * 0.15s);
+}
+/* Apples pop in after the tree is drawn, then swing gently to invite a click. */
+.tree-apple {
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: apple-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s both;
+}
+@keyframes apple-pop {
+  from { transform: scale(0); }
+}
+.apple-swing {
+  animation: apple-swing 2.6s ease-in-out infinite;
+}
+@keyframes apple-swing {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(7deg); }
+}
+.tree-limb:hover .apple-swing {
+  animation-duration: 1.1s;
+}
+
+/* Hero name: letters fall from above, land with a squash and a small bounce. */
+.letter-fall {
+  transform-origin: 50% 100%;
+  animation: letter-fall var(--fall, 1400ms) both;
+  animation-delay: calc(200ms + var(--i) * var(--stagger, 85ms));
+}
+@keyframes letter-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(-60vh) rotate(var(--r, 0deg));
+    animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0.4); /* accelerate like gravity */
+  }
+  4% { opacity: 1; }
+  62% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+    animation-timing-function: ease-out;
+  }
+  70% { transform: translateY(0) scale(1.12, 0.84); }
+  82% {
+    transform: translateY(-12%) scale(0.96, 1.05);
+    animation-timing-function: ease-in;
+  }
+  92% { transform: translateY(0) scale(1.03, 0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1, 1); }
+}
+
+/* Disciplines spiral: dashes flow outward along the curve; the core breathes. */
+.spiral-flow {
+  stroke-dasharray: 2 22;
+  animation: spiral-flow 2.4s linear infinite;
+}
+@keyframes spiral-flow {
+  to { stroke-dashoffset: -24; }
+}
+.spiral-core {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spiral-core 2.8s ease-in-out infinite;
+}
+@keyframes spiral-core {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.8); opacity: 1; }
+}
+.spiral-item {
+  transition: border-color 0.2s ease;
+}
+
+/* Dropdowns and mobile menu */
+.pop-in {
+  animation: pop-in 0.18s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+}
+.slide-down {
+  animation: slide-down 0.28s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+}
+
+/* Page change fallback for browsers without View Transitions. */
+@supports not (view-transition-name: none) {
+  .page-enter {
+    animation: page-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(12px); }
+}
+
+/* ── View Transitions ─────────────────────────────────────────────────────── */
+.vt-main { view-transition-name: page; }
+.vt-header { view-transition-name: header; }
+.vt-nav-pill { view-transition-name: nav-pill; }
+.vt-filter-pill { view-transition-name: filter-pill; }
+.vt-backdrop { view-transition-name: backdrop; }
+
+::view-transition-group(nav-pill),
+::view-transition-group(filter-pill) {
+  animation-duration: 0.42s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Changing page: old page lifts away, new page settles in. */
+html[data-vt='page']::view-transition-old(page) {
+  animation: vt-out 0.2s ease-in both;
+}
+html[data-vt='page']::view-transition-new(page) {
+  animation: vt-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) 0.05s both;
+}
+html[data-vt='page']::view-transition-old(root),
+html[data-vt='page']::view-transition-new(root) {
+  animation: none;
+}
+@keyframes vt-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+@keyframes vt-in {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* Signing in / out: a slow cross-fade of everything. */
+html[data-vt='auth']::view-transition-old(root) { animation: vt-fade-out 0.3s ease both; }
+html[data-vt='auth']::view-transition-new(root) { animation: vt-fade-in 0.5s ease 0.1s both; }
+@keyframes vt-fade-out { to { opacity: 0; } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+
+/* Theme switch: the new theme grows as a circle from the toggle (set in JS). */
+html[data-vt='theme'] * { view-transition-name: none !important; }
+html[data-vt='theme']::view-transition-old(root),
+html[data-vt='theme']::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ── Projects: posters taped to the wall, torn off on press ───────────────── */
+/* Page headings receive focus after navigation (for screen readers); no ring for that. */
+main h1[tabindex='-1']:focus { outline: none; }
+
+.poster-box { container-type: inline-size; }
+.poster-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 7cqw 7cqw 6cqw;
+  font-family: 'Golos Text', system-ui, sans-serif;
+}
+/* Print grain, so the poster reads as paper rather than a flat panel. */
+.poster-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgb(0 0 0 / 0.07) 0.6px, transparent 0.8px);
+  background-size: 3px 3px;
+  mix-blend-mode: multiply;
+}
+.poster {
+  position: relative;
+  display: block;
+  width: 100%;
+  cursor: pointer;
+  transform: rotate(var(--tilt, 0deg));
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.2), 0 18px 32px -14px rgb(0 0 0 / 0.55);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
+}
+.poster:hover,
+.poster:focus-visible {
+  transform: rotate(0deg) translateY(-5px);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.2), 0 28px 44px -16px rgb(0 0 0 / 0.6);
+}
+.poster:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 6px; }
+/* A corner starts to peel on hover: the hint that the poster can be torn off. */
+.poster::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 0;
+  height: 0;
+  background: linear-gradient(to top left, rgb(var(--bg)) 50%, #f6f1e6 50%, #d9d1c1 100%);
+  filter: drop-shadow(-3px -3px 4px rgb(0 0 0 / 0.25));
+  transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.poster:hover::after,
+.poster:focus-visible::after { width: 12cqw; height: 12cqw; }
+.poster-tape {
+  position: absolute;
+  top: 0.6%;
+  z-index: 1;
+  width: 24%;
+  height: 6.5%;
+  background: rgb(236 228 206 / 0.62);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.18);
+  pointer-events: none;
+}
+.poster-tilt { transform: rotate(var(--tilt, 0deg)); }
+.poster-hang { animation: poster-hang 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.25) both; }
+@keyframes poster-hang {
+  from { opacity: 0; transform: translateY(-28px) rotate(calc(var(--tilt, 0deg) + 5deg)); }
+}
+
+/* The two halves: each swings from its taped corner, then the tape gives and it drops. */
+.tear-half {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 0.6px rgb(255 255 255 / 0.9)) drop-shadow(0 14px 18px rgb(0 0 0 / 0.35));
+  animation-fill-mode: forwards;
+}
+.tear-left {
+  transform-origin: 4% 3%;
+  animation: tear-left 1.1s forwards, tear-fade 1.1s forwards;
+}
+.tear-right {
+  transform-origin: 96% 3%;
+  animation: tear-right 1.15s 50ms forwards, tear-fade 1.15s 50ms forwards;
+}
+@keyframes tear-left {
+  0% { transform: rotate(var(--tilt, 0deg)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  20% { transform: rotate(calc(var(--tilt, 0deg) + 8deg)); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.2); }
+  100% { transform: translate(-16%, 150%) rotate(calc(var(--tilt, 0deg) + 36deg)); }
+}
+@keyframes tear-right {
+  0% { transform: rotate(var(--tilt, 0deg)); animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); }
+  24% { transform: rotate(calc(var(--tilt, 0deg) - 9deg)); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.2); }
+  100% { transform: translate(12%, 160%) rotate(calc(var(--tilt, 0deg) - 28deg)); }
+}
+@keyframes tear-fade {
+  0%, 70% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.project-card { animation: card-in 0.5s 0.12s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes card-in {
+  from { opacity: 0; transform: scale(0.97); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plot-line { animation: none; stroke-dashoffset: 0; }
+  .plot-point { animation: none; opacity: 1; }
+  .pop-in, .slide-down, .page-enter { animation: none; }
+  /* Keep the shine visible but still. */
+  .shine-btn { animation: none; box-shadow: 0 0 0 4px rgb(var(--brass) / 0.12), 0 0 20px 2px rgb(var(--brass) / 0.35); }
+  .shine-btn::after, .twinkle { animation: none; }
+  .cloud-puff, .backdrop-in { animation: none; }
+  .letter-fall { animation: none; }
+  .poster, .poster::after { transition: none; }
+  .poster-hang, .project-card { animation: none; }
+  .spiral-flow, .spiral-core { animation: none; }
+  .tree-intro, .tree-apple, .apple-swing, .trunk-in { animation: none; stroke-dashoffset: 0; }
+  .tree-grow, .tree-leaf, .tree-subapple { transition: none !important; }
+  .shine-btn::after { opacity: 0; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
