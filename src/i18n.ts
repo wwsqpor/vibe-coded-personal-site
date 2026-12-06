@@ -32,6 +32,10 @@ export const ui = {
     authNoSignup: 'Accounts are issued by the site owner. Sign-up is not available.',
     authLogout: 'Log out',
     authSignedInAs: 'Signed in as',
+    changeLanguage: 'Change language',
+    toggleTheme: 'Toggle theme',
+    toggleMenu: 'Open or close the menu',
+    metaDescription: 'Personal site of Dmitriy, a software engineering student at KBTU.',
   },
   ru: {
     rights: 'Все права защищены.',
@@ -51,6 +55,10 @@ export const ui = {
     authNoSignup: 'Учётные записи выдаёт владелец сайта. Самостоятельная регистрация недоступна.',
     authLogout: 'Выйти',
     authSignedInAs: 'Вы вошли как',
+    changeLanguage: 'Сменить язык',
+    toggleTheme: 'Переключить тему',
+    toggleMenu: 'Открыть или закрыть меню',
+    metaDescription: 'Личный сайт Dmitriy — студента KBTU по направлению программной инженерии.',
   },
   kk: {
     rights: 'Барлық құқықтар қорғалған.',
@@ -70,6 +78,10 @@ export const ui = {
     authNoSignup: 'Тіркелгілерді сайт иесі береді. Өз бетінше тіркелу мүмкін емес.',
     authLogout: 'Шығу',
     authSignedInAs: 'Сіз кірдіңіз:',
+    changeLanguage: 'Тілді өзгерту',
+    toggleTheme: 'Тақырыпты ауыстыру',
+    toggleMenu: 'Мәзірді ашу немесе жабу',
+    metaDescription: 'Dmitriy-дің жеке сайты — KBTU-да бағдарламалық инженерия мамандығында оқитын студент.',
   },
   it: {
     rights: 'Tutti i diritti riservati.',
@@ -89,6 +101,10 @@ export const ui = {
     authNoSignup: 'Gli account vengono forniti dal proprietario del sito. La registrazione non è disponibile.',
     authLogout: 'Esci',
     authSignedInAs: 'Accesso effettuato come',
+    changeLanguage: 'Cambia lingua',
+    toggleTheme: 'Cambia tema',
+    toggleMenu: 'Apri o chiudi il menu',
+    metaDescription: 'Sito personale di Dmitriy, studente di ingegneria del software alla KBTU.',
   },
   cs: {
     rights: 'Všechna práva vyhrazena.',
@@ -108,6 +124,10 @@ export const ui = {
     authNoSignup: 'Účty vydává majitel webu. Registrace není k dispozici.',
     authLogout: 'Odhlásit se',
     authSignedInAs: 'Přihlášen jako',
+    changeLanguage: 'Změnit jazyk',
+    toggleTheme: 'Přepnout motiv',
+    toggleMenu: 'Otevřít nebo zavřít nabídku',
+    metaDescription: 'Osobní web Dmitriye, studenta softwarového inženýrství na KBTU.',
   },
 };
 

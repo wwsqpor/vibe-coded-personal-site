@@ -54,6 +54,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     write('lang', lang);
     document.documentElement.lang = lang;
+    // Page metadata follows the chosen language too.
+    document.querySelector('meta[name="description"]')?.setAttribute('content', ui[lang].metaDescription);
   }, [lang]);
 
   useEffect(() => {

@@ -75,7 +75,7 @@ describe('translations', () => {
     }
   });
 
-  it('keeps only sign-in text and the privacy notice in the public i18n.ts (page text belongs in the encrypted site/content.ts)', () => {
-    for (const key of Object.keys(ui.en)) expect(key, key).toMatch(/^(auth|rights$|privacy$)/);
+  it('keeps only sign-in text, the privacy notice, control labels and the page description in the public i18n.ts (page text belongs in the encrypted site/content.ts)', () => {
+    for (const key of Object.keys(ui.en)) expect(key, key).toMatch(/^(auth|rights$|privacy$|changeLanguage$|toggleTheme$|toggleMenu$|metaDescription$)/);
   });
 });

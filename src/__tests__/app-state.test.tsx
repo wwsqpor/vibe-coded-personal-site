@@ -1,6 +1,7 @@
 import { act, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { AppProvider, useApp } from '@/state/AppContext';
+import { ui } from '@/i18n';
 import { transition } from '@/lib/transition';
 import { setPrefs, setReducedMotion } from '@/test/utils';
 
@@ -43,6 +44,19 @@ describe('language', () => {
     expect(app.t.authSignIn).toBe('Кіру');
     expect(localStorage.getItem('lang')).toBe('kk');
     expect(document.documentElement.lang).toBe('kk');
+  });
+
+  it('translates the page description with the language', () => {
+    const meta = document.createElement('meta');
+    meta.name = 'description';
+    document.head.appendChild(meta);
+    mount();
+    expect(meta.getAttribute('content')).toBe(ui.en.metaDescription);
+    for (const lang of ['ru', 'kk'] as const) {
+      act(() => app.setLang(lang));
+      expect(meta.getAttribute('content')).toBe(ui[lang].metaDescription);
+    }
+    meta.remove();
   });
 
   it('does nothing when choosing the current language', () => {

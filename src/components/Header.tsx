@@ -98,7 +98,7 @@ export default function Header({ page, onNavigate }: Props) {
 
             <button
               onClick={() => setMenuOpen((o) => !o)}
-              aria-label="Toggle menu"
+              aria-label={t.toggleMenu}
               aria-expanded={menuOpen}
               className="icon-btn xl:hidden"
             >

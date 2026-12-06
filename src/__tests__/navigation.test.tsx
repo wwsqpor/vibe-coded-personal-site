@@ -91,7 +91,7 @@ describe('mobile menu', () => {
   it('opens, navigates and closes again', async () => {
     const user = await openSite();
     expect(screen.getAllByRole('navigation', { name: 'Main' })).toHaveLength(1);
-    await user.click(screen.getByRole('button', { name: 'Toggle menu' }));
+    await user.click(screen.getByRole('button', { name: 'Open or close the menu' }));
     const menus = screen.getAllByRole('navigation', { name: 'Main' });
     expect(menus).toHaveLength(2);
     await user.click(within(menus[1]).getByRole('button', { name: plansText.en.nav }));
@@ -101,7 +101,7 @@ describe('mobile menu', () => {
 
   it('can be closed with the same button', async () => {
     const user = await openSite();
-    const toggle = screen.getByRole('button', { name: 'Toggle menu' });
+    const toggle = screen.getByRole('button', { name: 'Open or close the menu' });
     await user.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
     await user.click(toggle);
@@ -110,7 +110,7 @@ describe('mobile menu', () => {
 
   it('has a working sign-out button', async () => {
     const user = await openSite();
-    await user.click(screen.getByRole('button', { name: 'Toggle menu' }));
+    await user.click(screen.getByRole('button', { name: 'Open or close the menu' }));
     const menu = screen.getAllByRole('navigation', { name: 'Main' })[1];
     expect(within(menu).getByText('Test user')).toBeInTheDocument();
     await user.click(within(menu).getByRole('button', { name: ui.en.authLogout }));
@@ -149,6 +149,19 @@ describe('language menu', () => {
     await user.click(screen.getByRole('button', { name: 'Change language' }));
     await user.click(h1());
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument();
+  });
+
+  it.each([
+    ['ru', 'Русский'],
+    ['kk', 'Қазақша'],
+  ] as const)('translates the language, theme and menu buttons (%s)', async (lang, option) => {
+    const user = await openSite();
+    await user.click(screen.getByRole('button', { name: ui.en.changeLanguage }));
+    await user.click(screen.getByRole('option', { name: option }));
+    expect(screen.getByRole('button', { name: ui[lang].changeLanguage })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: ui[lang].toggleTheme })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: ui[lang].toggleMenu })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: ui.en.changeLanguage })).not.toBeInTheDocument();
   });
 
   it('opens in the saved language', async () => {

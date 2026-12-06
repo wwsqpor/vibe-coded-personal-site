@@ -4,7 +4,7 @@ import { useApp } from '@/state/AppContext';
 import { languages } from '@/i18n';
 
 export function LanguageMenu() {
-  const { lang, setLang } = useApp();
+  const { lang, setLang, t } = useApp();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -27,7 +27,8 @@ export function LanguageMenu() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        aria-label="Change language"
+        aria-label={t.changeLanguage}
+        title={t.changeLanguage}
         aria-expanded={open}
         aria-haspopup="listbox"
         className="flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-medium text-muted transition-colors hover:bg-fg/[0.06] hover:text-fg"
@@ -68,14 +69,15 @@ export function LanguageMenu() {
 }
 
 export function ThemeToggle() {
-  const { theme, toggleTheme } = useApp();
+  const { theme, toggleTheme, t } = useApp();
   return (
     <button
       onClick={(e) => {
         const r = e.currentTarget.getBoundingClientRect();
         toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
       }}
-      aria-label="Toggle theme"
+      aria-label={t.toggleTheme}
+      title={t.toggleTheme}
       className="icon-btn"
     >
       <span key={theme} className="pop-in">
