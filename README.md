@@ -55,7 +55,7 @@ Sign in with the account set in the `.env` file (see [Sign-in](#sign-in)). If th
 
 ## Tests
 
-The project has 181 automated tests ([Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/), development-only; they are not part of the website). Run them with:
+The project has 190 automated tests ([Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/), development-only; they are not part of the website). Run them with:
 
 ```bash
 npm test
@@ -70,9 +70,9 @@ They live in `src/__tests__/`, with shared helpers in `src/test/`:
 | `auth.test.tsx` | Sign-in rules, what is stored on the device (no credentials, key can't be read back), "Remember me" in the same and a new tab, expiry, a key from an old password, blocked browser storage, sign-out |
 | `auth-unavailable.test.tsx` | When the encrypted site can't be downloaded: a clear message, not counted as a wrong password |
 | `login-page.test.tsx` | The login form: empty fields, wrong password, lockout after too many attempts, its countdown, and that it survives a reload, Enter key, show/hide password, language and theme switching |
-| `app-state.test.tsx` | Language and theme defaults, saving, invalid saved values, blocked storage, and the page-transition helper |
-| `i18n.test.ts` | Every language has every text, none empty, same structure and placeholders; the public `i18n.ts` holds only sign-in text |
-| `navigation.test.tsx` | Menu, mobile menu, language menu, theme switch, dark pages, signing out, footer |
+| `app-state.test.tsx` | Language and theme defaults, saving, invalid saved values, blocked storage, the translated page description, and the page-transition helper |
+| `i18n.test.ts` | Every language has every text, none empty, same structure and placeholders; the public `i18n.ts` holds only sign-in text, the control labels and the page description |
+| `navigation.test.tsx` | Menu, mobile menu, language menu, translated control labels, theme switch, dark pages, page titles, focus after navigation, signing out, footer and privacy notice |
 | `pages.test.tsx` | Each page's content and interactions: falling name, star burst and galaxy, spiral filters and hover/tap/keyboard, animation buttons and skipping, goal tree, salary formatting in all languages, project posters (tearing, keyboard, focus, hanging back, reduced motion) |
 
 Tests sign in with a fixed test account (`test-user`) that exists only in test runs, never with the real account from `.env`. They run with "reduced motion" on by default so endless animations stay quiet; tests that check an animation switch it off. Canvas drawing isn't available in the test browser, so the drawings themselves are checked visually rather than by tests.
@@ -118,6 +118,9 @@ So the public JavaScript contains no username, no password and no hash of them, 
 ## Project structure
 
 ```
+├── AGENTS.md                   Instructions for AI coding agents: scope, commands, conventions, acceptance criteria
+├── LICENSE                     Licence of the code and of the personal content
+├── docs/diagrams/              PlantUML sources of the sequence and component diagrams
 ├── index.html                  Page shell, fonts, saved-theme script
 ├── public/photo.svg            Profile photo (placeholder)
 ├── .env                        ★ The sign-in account (not committed; see .env.example)
@@ -127,7 +130,7 @@ So the public JavaScript contains no username, no password and no hash of them, 
 └── src/
     ├── App.tsx                 Public part: shows the sign-in screen or the decrypted site
     ├── index.css               Theme colours, shared styles, CSS animations
-    ├── i18n.ts                 Sign-in screen texts (public)
+    ├── i18n.ts                 Sign-in screen texts, control labels, privacy notice, page description (public)
     ├── site/                   Private part (encrypted in the build)
     │   ├── entry.tsx           The signed-in site: page switching, header, footer, dark pages
     │   ├── content.ts          Texts for About, Achievements and the menu
@@ -199,15 +202,33 @@ Texts for About, Achievements and the menu live in **`src/site/content.ts`**; th
 
 ## Deployment
 
-The site is fully static. Run `npm run build` and upload **everything** in `dist/`, including `vault.json`, to any static host (Netlify, Vercel, GitHub Pages, Cloudflare Pages, your own server). Navigation happens inside one page, so no server routing rules are needed.
+The site is fully static. It is published on **InfinityFree** (free subdomain, HTTPS): <https://24b032103.fwh.is/>.
 
-If the host builds the site itself, `.env` isn't there (it isn't committed): add `SITE_USERNAME` and `SITE_PASSWORD` as environment variables in the host's settings. Never name them with a `VITE_` prefix, because Vite puts `VITE_` variables into the public JavaScript.
+1. Run `npm run build`. It needs the account in `.env` and writes everything to `dist/`.
+2. In the InfinityFree control panel, open the File Manager (or connect with FTP) and go to `htdocs/`.
+3. Upload **the contents of `dist/`**: `index.html`, the `assets/` folder, `vault.json` and `photo.svg`. Do not upload the source code or a zip of it: the server does not build anything, and an upload of the source folder gives "403 Forbidden".
+4. Install the free SSL certificate for the subdomain in the control panel and open the site with `https://`. The site must be served over HTTPS (or from `localhost`): browsers only offer the decryption functions on secure pages.
+5. Open the public URL, sign in and check every page in Kazakh, Russian and English, on a desktop and on a phone.
 
-The site must be served over HTTPS (or from `localhost`): browsers only offer the encryption functions on secure pages.
+Navigation happens inside one page, so no server routing rules are needed. The same `dist/` folder works on any other static host. If a host builds the site itself, `.env` isn't there (it isn't committed): add `SITE_USERNAME` and `SITE_PASSWORD` as environment variables in the host's settings. Never name them with a `VITE_` prefix, because Vite puts `VITE_` variables into the public JavaScript.
+
+InfinityFree limits that matter here: HTML and JS files may be at most 1 MB and other files 10 MB (the largest file, `vault.json`, is about 210 kB); 50,000 hits per day; and a mandatory browser check that lets only browsers that run JavaScript and accept cookies open the site, so command-line tools and link checkers get the check page instead of the site.
+
+---
+
+## Diagrams
+
+The sign-in sequence diagram and the component diagram are kept as editable PlantUML in `docs/diagrams/`. Render them with the VS Code PlantUML extension or at plantuml.com.
+
+---
+
+## License
+
+The source code is under the MIT License. The personal content (texts about me, the project descriptions and the photo) is not: all rights reserved. See `LICENSE` for the details and for the licences of the reused libraries and fonts.
 
 ---
 
 ## Notes
 
-- `@supabase/supabase-js` is listed in `package.json` from the original template but is not used. Removing it also clears an `npm audit` warning about one of its dependencies.
-- `.bolt/memory.md` records the project's design decisions for the Bolt editor.
+- The project started from a Bolt (bolt.new) Vite + React + TypeScript starter. Its leftovers were removed: the unused `@supabase/supabase-js` dependency, the `.bolt/` folder, Bolt's default social-preview image and the starter package name.
+- Instructions for AI coding agents are in `AGENTS.md`.

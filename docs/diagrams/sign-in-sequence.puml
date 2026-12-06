@@ -1,0 +1,102 @@
+@startuml sign-in-sequence
+' Sign-in sequence for Dmitriy's personal site (Vite + React + TypeScript).
+' Matches src/components/LoginPage.tsx, src/auth/AuthContext.tsx,
+' src/auth/vault.ts, src/auth/keyStore.ts and build/siteVault.ts.
+
+title Sign-in: the pages are encrypted and only the right password can open them
+
+skinparam shadowing false
+skinparam sequenceMessageAlign center
+skinparam responseMessageBelowArrow true
+autonumber
+
+actor Visitor
+participant "LoginPage" as LP
+participant "AuthProvider\n(AuthContext.tsx)" as AP
+participant "vault.ts\n(Web Crypto)" as V
+database "keyStore.ts\n(IndexedDB)" as KS
+participant "InfinityFree\n(static files, HTTPS)" as HOST
+participant "Site\n(decrypted pages)" as SITE
+
+== Build time (npm run build, on my computer) ==
+note over HOST
+  build/siteVault.ts reads SITE_USERNAME and SITE_PASSWORD from .env,
+  derives a key (PBKDF2-SHA-256, 600,000 rounds, random salt) and
+  encrypts every page with AES-256-GCM into vault.json.
+  The public JavaScript holds only the sign-in screen.
+end note
+
+== Opening the site ==
+Visitor -> AP : open the site
+activate AP
+AP -> KS : loadKey()
+KS --> AP : saved key (non-extractable) or nothing
+alt a saved key that has not expired
+  AP -> HOST : GET vault.json
+  HOST --> AP : encrypted vault
+  AP -> V : openVault(key, vault)
+  alt key still opens the vault
+    V --> AP : site code + user name
+    AP -> SITE : load the decrypted site
+    SITE --> Visitor : About me page
+  else site was rebuilt with another password
+    AP -> KS : clearKey()
+    AP -> LP : show the sign-in form
+  end
+else nothing saved
+  AP -> LP : show the sign-in form
+  LP --> Visitor : sign-in form
+end
+deactivate AP
+
+== Submitting the form ==
+Visitor -> LP : username, password, "Remember me", Sign in
+activate LP
+alt locked out (5 wrong attempts, kept in localStorage)
+  LP --> Visitor : form disabled, countdown from 30 seconds
+else a field is empty
+  LP --> Visitor : "required" message, focus the empty field
+else both fields filled
+  LP -> AP : login(username, password, remember)
+  activate AP
+  AP -> HOST : GET vault.json (once)
+  HOST --> AP : encrypted vault
+  AP -> V : deriveKey(username, password)\nPBKDF2-SHA-256, 600,000 rounds
+  V --> AP : key
+  AP -> V : openVault(key, vault)\nAES-256-GCM
+  alt the key decrypts the vault
+    V --> AP : site code + user name
+    AP -> SITE : run the decrypted site code
+    alt "Remember me" ticked
+      AP -> KS : saveKey(key) for 30 days
+    else not ticked
+      AP -> KS : saveKey(key) for this tab (at most 12 hours)
+    end
+    AP --> LP : ok
+    SITE --> Visitor : About me page, signed in
+  else decryption fails (wrong username or password)
+    AP --> LP : invalid
+    LP -> LP : failed attempts + 1 (saved), clear password,\nfocus the password field
+    alt 5 failed attempts
+      LP --> Visitor : locked for 30 seconds
+    else fewer
+      LP --> Visitor : "Incorrect username or password."
+    end
+  else vault.json cannot be downloaded
+    AP --> LP : unavailable
+    LP --> Visitor : "Couldn't open the site" (not counted as an attempt)
+  end
+  deactivate AP
+end
+deactivate LP
+
+== Signing out ==
+Visitor -> SITE : press Log out
+SITE -> AP : logout()
+activate AP
+AP -> KS : clearKey()
+AP -> LP : show the sign-in form
+deactivate AP
+LP --> Visitor : sign-in form
+
+@enduml

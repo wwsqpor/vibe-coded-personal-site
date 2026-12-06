@@ -1,0 +1,81 @@
+@startuml component-diagram
+title Component diagram of the personal website (Vite + React + TypeScript)
+
+skinparam shadowing false
+skinparam componentStyle rectangle
+
+package "Build time (my computer)" {
+  file ".env\n(SITE_USERNAME, SITE_PASSWORD;\nnot committed)" as ENV
+  component "build/siteVault.ts\n(Vite plugin: encrypts the\nprivate bundle, checks for leaks)" as PLUGIN
+}
+
+package "InfinityFree hosting (static files over HTTPS)" {
+  artifact "index.html + public JavaScript\n(sign-in screen only)" as PUB
+  artifact "vault.json\n(encrypted pages)" as VAULT
+}
+
+package "Browser" {
+  package "Public bundle" {
+    component "App\n(sign-in gate)" as APP
+    component "LoginPage.tsx" as LP
+    component "AuthProvider\n(AuthContext.tsx)" as AP
+    component "vault.ts\n(PBKDF2 + AES-GCM,\nloads the site)" as V
+    component "keyStore.ts" as KS
+    component "AppContext.tsx\n(language, theme)" as APPCTX
+    component "i18n.ts\n(sign-in text, privacy notice)" as I18N
+  }
+
+  package "Private bundle (decrypted after sign-in)" {
+    component "site/entry.tsx\n(page switching, titles, focus)" as SITE
+    component "Header\n(menu, language, theme, sign out)" as HDR
+    component "Footer\n(email, privacy notice)" as FTR
+    component "site/content.ts\n(About, Achievements, menu text)" as CONTENT
+    package "Pages" {
+      component "About me" as P1
+      component "Achievements" as P2
+      component "Disciplines" as P3
+      component "Interests" as P4
+      component "Activities" as P5
+      component "Projects" as P6
+      component "Future plans" as P7
+    }
+    component "Canvas animations\n(galaxy, stars, flasks,\nphysics, logic rain)" as ANIM
+  }
+
+  database "IndexedDB\n(sign-in key)" as IDB
+  database "localStorage / sessionStorage\n(language, theme, lockout, tab id)" as WS
+}
+
+ENV --> PLUGIN : account
+PLUGIN --> VAULT : encrypts the private bundle
+PLUGIN --> PUB : builds
+
+APP --> LP : signed out
+APP --> SITE : signed in
+LP --> AP : login()
+AP --> V : derive key, decrypt, load
+V --> VAULT : fetch
+AP --> KS : save / load / clear key
+KS --> IDB
+LP --> WS : lockout
+APPCTX --> WS : language, theme
+LP --> I18N
+APPCTX --> I18N
+
+SITE --> HDR
+SITE --> FTR
+SITE --> P1
+SITE --> P2
+SITE --> P3
+SITE --> P4
+SITE --> P5
+SITE --> P6
+SITE --> P7
+HDR --> AP : logout()
+P1 --> CONTENT
+P2 --> CONTENT
+P2 --> ANIM
+P4 --> ANIM
+P5 --> ANIM
+
+@enduml

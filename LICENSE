@@ -1,0 +1,54 @@
+Licence of this repository
+==========================
+
+1. Source code
+--------------
+
+MIT License
+
+Copyright (c) 2026 Dmitriy
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. Personal content
+-------------------
+
+The texts about me (src/site/content.ts and the text blocks at the top of each
+page component), the project descriptions and public/photo.svg are
+Copyright (c) 2026 Dmitriy. All rights reserved. They are not covered by the
+MIT License above.
+
+3. Reused components
+--------------------
+
+Runtime (shipped to the browser):
+- React, React DOM ........ MIT License, Meta Platforms, Inc.
+- lucide-react (icons) .... ISC License, Lucide Contributors
+- Literata, Golos Text .... SIL Open Font License 1.1, loaded from Google Fonts
+
+Build and development only (not shipped):
+- Vite, @vitejs/plugin-react, Vitest ........ MIT License
+- Tailwind CSS, PostCSS, Autoprefixer ....... MIT License
+- TypeScript ................................ Apache License 2.0
+- ESLint and its plugins, typescript-eslint . MIT License
+- Testing Library, jsdom .................... MIT License
+
+Starting point: the project began from the Bolt (bolt.new) Vite + React +
+TypeScript starter. All code was later generated with AI assistants (Bolt,
+Claude) from the owner's prompts and reviewed by the owner.
