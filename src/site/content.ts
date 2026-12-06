@@ -22,13 +22,13 @@ export const content = {
     factLocationNote: 'A city at the foot of the Tien Shan mountains.',
     factJobLabel: 'What I do',
     factJob: 'Junior tester intern',
-    factJobNote: 'I work part-time at a private company, helping test web application platforms and finding system bugs.',
+    factJobNote: 'I work part-time at a local IT company, helping test web application platforms and finding system bugs.',
     factSchoolLabel: 'School I graduated from',
     factSchool: 'Almaty Physics and Mathematics School 166',
     factSchoolNote: 'Where I fell in love with mathematics, programming and learned English well enough to win olympiads.',
     factUniversityLabel: 'University',
     factUniversity: 'KBTU — 3rd year student',
-    factUniversityNote: 'My mahor is Information Systems, with a focus on web technologies and distributed systems.',
+    factUniversityNote: 'My major is Information Systems, with a focus on web technologies and distributed systems.',
     goalsTitle: 'My goals for the future',
     goals: [
       {
