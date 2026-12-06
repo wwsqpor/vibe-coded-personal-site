@@ -206,8 +206,8 @@ The site is fully static. It is published on **InfinityFree** (free subdomain, H
 
 1. Run `npm run build`. It needs the account in `.env` and writes everything to `dist/`.
 2. In the InfinityFree control panel, open the File Manager (or connect with FTP) and go to `htdocs/`.
-3. Upload **the contents of `dist/`**: `index.html`, the `assets/` folder, `vault.json` and `photo.svg`. Do not upload the source code or a zip of it: the server does not build anything, and an upload of the source folder gives "403 Forbidden".
-4. Install the free SSL certificate for the subdomain in the control panel and open the site with `https://`. The site must be served over HTTPS (or from `localhost`): browsers only offer the decryption functions on secure pages.
+3. Upload **the contents of `dist/`**: `index.html`, `.htaccess`, the `assets/` folder, `vault.json` and `photo.svg`. Do not upload the source code or a zip of it: the server does not build anything, and an upload of the source folder gives "403 Forbidden".
+4. Install the free SSL certificate for the subdomain in the control panel and open the site with `https://`. `public/.htaccess` is copied into `dist/` by the build and redirects every `http://` request to `https://`; make sure it is uploaded too (some file managers hide files that start with a dot). The site must be served over HTTPS (or from `localhost`): browsers only offer the decryption functions on secure pages.
 5. Open the public URL, sign in and check every page in Kazakh, Russian and English, on a desktop and on a phone.
 
 Navigation happens inside one page, so no server routing rules are needed. The same `dist/` folder works on any other static host. If a host builds the site itself, `.env` isn't there (it isn't committed): add `SITE_USERNAME` and `SITE_PASSWORD` as environment variables in the host's settings. Never name them with a `VITE_` prefix, because Vite puts `VITE_` variables into the public JavaScript.
