@@ -153,7 +153,7 @@ export default function LoginPage() {
           : null;
 
   const inputClass = (invalid: boolean) =>
-    `block w-full rounded-xl border bg-bg/70 py-3 pl-11 text-[15px] text-fg placeholder-muted/60 outline-none transition-[border-color,box-shadow] duration-200 focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60 ${
+    `block w-full rounded-xl border bg-bg/70 py-3 pl-11 text-[15px] text-fg placeholder-muted outline-none transition-[border-color,box-shadow] duration-200 focus:ring-4 disabled:cursor-not-allowed disabled:opacity-60 ${
       invalid
         ? 'border-danger/60 focus:border-danger focus:ring-danger/15'
         : 'border-line hover:border-fg/25 focus:border-accent focus:ring-accent/15'
@@ -196,7 +196,7 @@ export default function LoginPage() {
               <div
                 role="alert"
                 className={`pop-in mb-6 flex items-start gap-2.5 rounded-xl px-3.5 py-3 text-sm ${
-                  locked ? 'bg-brass/10 text-brass' : 'bg-danger/10 text-danger'
+                  locked ? 'bg-brass/10 text-fg dark:text-brass' : 'bg-danger/10 text-danger'
                 }`}
               >
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
