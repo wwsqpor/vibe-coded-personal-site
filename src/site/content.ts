@@ -53,7 +53,7 @@ export const content = {
     achievements: [
       {
         title: '1st place in the English Olympiad',
-        text: 'Took first place in a national English language olympiad while I was at school — the result of years of reading, practice and genuine love for languages.',
+        text: 'Took first place in the school and district rounds of an English language olympiad while I was at school — the result of years of reading, practice and genuine love for languages.',
         tag: 'School',
       },
       {
@@ -67,8 +67,8 @@ export const content = {
         tag: 'University',
       },
       {
-        title: 'Conferences and hackathons',
-        text: 'An active participant of student conferences and hackathons — teaming up, prototyping fast and presenting ideas under pressure.',
+        title: 'Conferences',
+        text: 'An active participant in student conferences — the place where I keep gaining more and more valuable knowledge.',
         tag: 'Community',
       },
     ],
@@ -124,7 +124,7 @@ export const content = {
     achievements: [
       {
         title: '1 место на олимпиаде по английскому языку',
-        text: 'Занял первое место на республиканской олимпиаде по английскому языку, когда учился в школе — итог многолетнего чтения, практики и настоящей любви к языкам.',
+        text: 'Занял первое место на школьном и районном этапах олимпиады по английскому языку, когда учился в школе — итог многолетнего чтения, практики и настоящей любви к языкам.',
         tag: 'Школа',
       },
       {
@@ -138,8 +138,8 @@ export const content = {
         tag: 'Университет',
       },
       {
-        title: 'Конференции и хакатоны',
-        text: 'Активный участник студенческих конференций и хакатонов — собираю команды, быстро создаю прототипы и защищаю идеи в условиях давления.',
+        title: 'Конференции',
+        text: 'Активно участвую в студенческих конференциях — именно там я получаю всё больше ценных знаний.',
         tag: 'Сообщество',
       },
     ],
@@ -195,7 +195,7 @@ export const content = {
     achievements: [
       {
         title: 'Ағылшын тілі олимпиадасында 1 орын',
-        text: 'Мектепте оқып жүргенде республикалық ағылшын тілі олимпиадасында бірінші орынды алдым — жылдар бойғы оқу, жаттығу және тілдерге деген шынайы сүйіспеншіліктің нәтижесі.',
+        text: 'Мектепте оқып жүргенде ағылшын тілі олимпиадасының мектептік және аудандық кезеңдерінде бірінші орын алдым — жылдар бойғы оқу, жаттығу және тілдерге деген шынайы сүйіспеншіліктің нәтижесі.',
         tag: 'Мектеп',
       },
       {
@@ -209,8 +209,8 @@ export const content = {
         tag: 'Университет',
       },
       {
-        title: 'Конференциялар мен хакатондар',
-        text: 'Студенттік конференциялар мен хакатондардың белсенді қатысушысымын — команда құрамын, жылдам прототип жасаймын және идеяларды қысқа уақытта қорғаймын.',
+        title: 'Конференциялар',
+        text: 'Студенттік конференцияларға белсенді қатысамын — дәл сол жерде барған сайын көбірек құнды білім аламын.',
         tag: 'Қоғамдастық',
       },
     ],
@@ -266,7 +266,7 @@ export const content = {
     achievements: [
       {
         title: '1° posto alle olimpiadi di inglese',
-        text: 'Ho vinto il primo posto a un’olimpiade nazionale di lingua inglese quando frequentavo la scuola — il risultato di anni di lettura, pratica e un vero amore per le lingue.',
+        text: 'Ho conquistato il primo posto nelle fasi scolastica e distrettuale di un’olimpiade di lingua inglese quando frequentavo la scuola — il risultato di anni di lettura, pratica e un vero amore per le lingue.',
         tag: 'Scuola',
       },
       {
@@ -280,8 +280,8 @@ export const content = {
         tag: 'Università',
       },
       {
-        title: 'Conferenze e hackathon',
-        text: 'Partecipo attivamente a conferenze studentesche e hackathon — formando squadre, creando prototipi in fretta e presentando idee sotto pressione.',
+        title: 'Conferenze',
+        text: 'Partecipo attivamente a conferenze studentesche — il luogo dove acquisisco conoscenze sempre più preziose.',
         tag: 'Comunità',
       },
     ],
@@ -337,7 +337,7 @@ export const content = {
     achievements: [
       {
         title: '1. místo v olympiádě v angličtině',
-        text: 'Během školní docházky jsem získal první místo v národní olympiádě v anglickém jazyce — výsledek let čtení, cvičení a upřímné lásky k jazykům.',
+        text: 'Během školní docházky jsem získal první místo ve školním a okresním kole olympiády v anglickém jazyce — výsledek let čtení, cvičení a upřímné lásky k jazykům.',
         tag: 'Škola',
       },
       {
@@ -351,8 +351,8 @@ export const content = {
         tag: 'Univerzita',
       },
       {
-        title: 'Konference a hackathony',
-        text: 'Aktivně se účastním studentských konferencí a hackathonů — tvořím týmy, rychle prototypuji a prezentuji nápady pod tlakem.',
+        title: 'Konference',
+        text: 'Aktivně se účastním studentských konferencí — právě tam získávám stále více cenných znalostí.',
         tag: 'Komunita',
       },
     ],
