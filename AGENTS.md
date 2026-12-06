@@ -4,7 +4,7 @@ This file tells an AI coding assistant (Claude, Bolt, Copilot or similar) what t
 
 ## Scope
 
-A personal website of Dmitriy, a third-year software engineering student at KBTU, built for the Software Engineering course (TSIS #01).
+A personal website of Dmitriy, a third-year Information Systems student at KBTU, built for the Software Engineering course (TSIS #01).
 
 - **Pages:** About me (home), Achievements, Disciplines, Interests, Activities, Projects, Future plans, and a sign-in screen.
 - **Languages:** Kazakh, Russian and English are mandatory; Italian and Czech are extra. Every visible text, button, label, validation message and page title exists in all five.

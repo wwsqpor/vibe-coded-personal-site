@@ -35,7 +35,7 @@ export const ui = {
     changeLanguage: 'Change language',
     toggleTheme: 'Toggle theme',
     toggleMenu: 'Open or close the menu',
-    metaDescription: 'Personal site of Dmitriy, a software engineering student at KBTU.',
+    metaDescription: 'Personal site of Dmitriy, an Information Systems student at KBTU.',
   },
   ru: {
     rights: 'Все права защищены.',
@@ -58,7 +58,7 @@ export const ui = {
     changeLanguage: 'Сменить язык',
     toggleTheme: 'Переключить тему',
     toggleMenu: 'Открыть или закрыть меню',
-    metaDescription: 'Личный сайт Dmitriy — студента KBTU по направлению программной инженерии.',
+    metaDescription: 'Личный сайт Dmitriy — студента KBTU по специальности «Информационные системы».',
   },
   kk: {
     rights: 'Барлық құқықтар қорғалған.',
@@ -81,7 +81,7 @@ export const ui = {
     changeLanguage: 'Тілді өзгерту',
     toggleTheme: 'Тақырыпты ауыстыру',
     toggleMenu: 'Мәзірді ашу немесе жабу',
-    metaDescription: 'Dmitriy-дің жеке сайты — KBTU-да бағдарламалық инженерия мамандығында оқитын студент.',
+    metaDescription: 'Dmitriy-дің жеке сайты — KBTU-да «Ақпараттық жүйелер» мамандығында оқитын студент.',
   },
   it: {
     rights: 'Tutti i diritti riservati.',
@@ -104,7 +104,7 @@ export const ui = {
     changeLanguage: 'Cambia lingua',
     toggleTheme: 'Cambia tema',
     toggleMenu: 'Apri o chiudi il menu',
-    metaDescription: 'Sito personale di Dmitriy, studente di ingegneria del software alla KBTU.',
+    metaDescription: 'Sito personale di Dmitriy, studente di Sistemi informativi alla KBTU.',
   },
   cs: {
     rights: 'Všechna práva vyhrazena.',
@@ -127,7 +127,7 @@ export const ui = {
     changeLanguage: 'Změnit jazyk',
     toggleTheme: 'Přepnout motiv',
     toggleMenu: 'Otevřít nebo zavřít nabídku',
-    metaDescription: 'Osobní web Dmitriye, studenta softwarového inženýrství na KBTU.',
+    metaDescription: 'Osobní web Dmitriye, studenta informačních systémů na KBTU.',
   },
 };
 

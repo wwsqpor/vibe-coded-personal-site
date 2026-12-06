@@ -1,6 +1,6 @@
 # Dmitriy — personal website
 
-A personal website of Dmitriy, a software engineering student at KBTU. It presents who I am, my achievements, the disciplines I have passed, my interests, extracurricular activities, projects and future plans, in five languages, behind a sign-in that encrypts the whole site.
+A personal website of Dmitriy, an Information Systems student at KBTU. It presents who I am, my achievements, the disciplines I have passed, my interests, extracurricular activities, projects and future plans, in five languages, behind a sign-in that encrypts the whole site.
 
 Built with React, TypeScript, Vite and Tailwind CSS. Every animation is drawn with plain CSS, SVG or `<canvas>`; no animation libraries are used.
 
